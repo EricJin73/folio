@@ -1,6 +1,6 @@
 // 《喧哗与骚动》第一章：班吉（1928 年 4 月 7 日）。原作：William Faulkner, 1929（美国、中国公有领域）。
 // 中文为重新改写的视觉小说台本；en 字段为英文原句。
-window.BOOK = {id: 'sf1', sanity: false, titleBg: 'fence'};
+window.BOOK = {id: 'sf1', chapter: 1, sanity: false, titleBg: 'fence'};
 
 window.CHARS = {
   caddy: '凯蒂', luster: '勒斯特', dilsey: '迪尔西', tp: 'T.P.', versh: '威尔许', roskus: '罗斯库斯',

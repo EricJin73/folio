@@ -224,5 +224,144 @@ ${o.hair || ''}${o.extra || ''}</g></svg>`;
     hair: '<path d="M140 330Q138 262 200 258Q262 262 260 330Q240 300 200 298Q160 300 140 330Z" fill="#1a120c"/>'});
   ch.frony = person({id: 'fr', kid: .72, w: 115, coat: '#c08a3a', lit: '#e0aa5a', dark: '#7a5420', shirt: '#c08a3a', ...brown, brow: '#1a120c', hy: 350, rx: 62, ry: 76, smile: 4,
     hair: '<path d="M134 340Q130 262 200 256Q270 262 266 340Q244 296 200 296Q156 296 134 340Z" fill="#1a120c"/><circle cx="140" cy="300" r="20" fill="#1a120c"/><circle cx="260" cy="300" r="20" fill="#1a120c"/>'});
+
+  // ---------- 第二至四章 ----------
+  bg.dorm = interior('do', '#6a5e50', '#3a3028', `
+<rect x="560" y="120" width="420" height="420" fill="url(#do-sky)"/><path d="M770 120v420M560 330h420" stroke="#6a5e50" stroke-width="14"/>
+<path d="M560 120h420v40H560z" fill="#e8e0cc" opacity=".8"/>
+<path d="M560 700L620 540H980L1260 700Z" fill="#f3e6c0" opacity=".18"/>
+<rect x="160" y="520" width="300" height="180" fill="#4a3a2c"/><rect x="160" y="500" width="300" height="24" fill="#d8d0bc"/>
+<rect x="1150" y="520" width="300" height="180" fill="#4a3a2c"/><rect x="1150" y="500" width="300" height="24" fill="#d8d0bc"/>
+<circle cx="820" cy="640" r="26" fill="#d8c28a" stroke="#7a6a4a" stroke-width="6"/><path d="M820 640v-14" stroke="#3a2a1a" stroke-width="3"/>
+<rect x="1240" y="300" width="160" height="200" fill="#2e2620"/><rect x="1256" y="316" width="128" height="80" fill="#c8b890" opacity=".6"/>
+`, sky('do-sky', '#cfe0ec', '#f4ead0'));
+
+  bg.jeweler = svg(`
+<rect width="1600" height="900" fill="#c9c0ac"/>
+<rect x="200" y="140" width="1200" height="620" fill="#3a2e24"/>
+<rect x="260" y="220" width="1080" height="440" fill="url(#je-g)"/>
+${Array.from({length: 18}, (_, i) => { const x = 330 + (i % 6) * 170, y = 290 + Math.floor(i / 6) * 130; return `<circle cx="${x}" cy="${y}" r="40" fill="#f0e8d0" stroke="#b08a3a" stroke-width="6"/><path d="M${x} ${y}l${(Math.cos(i) * 28)|0} ${(Math.sin(i) * 28)|0}M${x} ${y}l${(Math.cos(i * 2.3) * 20)|0} ${(Math.sin(i * 2.3) * 20)|0}" stroke="#2a2018" stroke-width="4"/>`; }).join('')}
+<rect x="200" y="760" width="1200" height="40" fill="#2a2018"/><rect y="800" width="1600" height="100" fill="#8a8274"/>
+<text x="800" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#d6b675" letter-spacing="8">JEWELER · WATCHES REPAIRED</text>
+`, sky('je-g', '#efe6cf', '#cbbd99'));
+
+  bg.bridge = svg(`
+<rect width="1600" height="900" fill="url(#bri-sky)"/>
+<path d="M0 420Q400 400 800 410T1600 400V520H0Z" fill="#6f7f6a"/>
+<rect y="500" width="1600" height="400" fill="url(#bri-w)"/>
+${Array.from({length: 24}, () => `<path d="M${(rnd() * 1600)|0} ${(540 + rnd() * 340)|0}h${(30 + rnd() * 90)|0}" stroke="#e6eef0" stroke-width="3" opacity=".45"/>`).join('')}
+<path d="M0 470H1600" stroke="#4a4440" stroke-width="22"/><path d="M0 430H1600" stroke="#4a4440" stroke-width="8"/>
+${Array.from({length: 33}, (_, i) => `<rect x="${i * 50}" y="430" width="6" height="40" fill="#4a4440"/>`).join('')}
+<path d="M200 520q140 160 0 380M1300 520q-140 160 0 380" stroke="#3a3632" stroke-width="40" fill="none"/>
+<ellipse cx="760" cy="700" rx="90" ry="22" fill="#1e2a30" opacity=".6"/>
+`, sky('bri-sky', '#cbd8de', '#f0ead4') + sky('bri-w', '#6a8a94', '#2e4650'));
+
+  bg.bakery = interior('bk', '#d8c8a8', '#7a6a54', `
+<rect x="200" y="460" width="1200" height="240" fill="#6a4a30"/><rect x="200" y="440" width="1200" height="30" fill="#e8dcc0"/>
+<rect x="260" y="300" width="1080" height="140" fill="#c8dce0" opacity=".45"/>
+${Array.from({length: 10}, (_, i) => `<ellipse cx="${330 + i * 105}" cy="410" rx="40" ry="22" fill="#d9a24a"/>`).join('')}
+<rect x="1180" y="120" width="300" height="300" fill="#f3ecd8"/><path d="M1180 120h300v300h-300z" fill="none" stroke="#6a4a30" stroke-width="10"/>
+<path d="M300 120h500v120H300z" fill="#f3ecd8"/><text x="550" y="198" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#6a4a30">BAKERY</text>
+`);
+
+  bg.lane = svg(`
+<rect width="1600" height="900" fill="url(#la-sky)"/>
+${tree(160, 620, 1.4, '#4e6a3e')}${tree(1460, 600, 1.3, '#4a6438')}${tree(560, 520, .7, '#5a7646')}${tree(1080, 510, .65, '#5a7646')}
+<path d="M0 520Q800 480 1600 520V900H0Z" fill="#7d9a58"/>
+<path d="M640 520L520 900H1080L900 520Z" fill="#c8b48a"/>
+<path d="M0 720Q400 690 600 760" stroke="#6a8aa0" stroke-width="40" fill="none" opacity=".8"/>
+${Array.from({length: 40}, () => `<path d="M${(rnd() * 1600)|0} ${(560 + rnd() * 340)|0}l4-18" stroke="#5a7a40" stroke-width="3"/>`).join('')}
+`, sky('la-sky', '#bfd6e6', '#f2ecd2'));
+
+  bg.street = svg(`
+<rect width="1600" height="900" fill="url(#stt-sky)"/>
+<path d="M0 560V240h260v320zM280 560V200h220v360zM520 560V260h300v300zM1080 560V220h240v340zM1340 560V250h260v310z" fill="#8a6a54"/>
+${[0,1,2].map(i => win(40 + i * 80, 300, 44, 70, false)).join('')}${[0,1].map(i => win(320 + i * 90, 260, 50, 80, false)).join('')}${[0,1,2].map(i => win(560 + i * 90, 320, 50, 70, false)).join('')}${[0,1].map(i => win(1110 + i * 100, 280, 56, 80, false)).join('')}
+<rect x="300" y="470" width="180" height="90" fill="#2a2420"/><rect x="560" y="470" width="220" height="90" fill="#c8dce0" opacity=".5"/>
+<rect y="560" width="1600" height="340" fill="#9a9080"/><path d="M0 600H1600" stroke="#7a7064" stroke-width="8"/>
+<rect x="900" y="300" width="10" height="300" fill="#2a2420"/>
+`, sky('stt-sky', '#c6ccd0', '#e8e2d4'));
+
+  bg.store = interior('so', '#5a4e40', '#3a3026', `
+${Array.from({length: 5}, (_, r) => `<rect x="80" y="${150 + r * 100}" width="560" height="12" fill="#2a2018"/>` + Array.from({length: 12}, (_, k) => `<rect x="${90 + k * 45}" y="${100 + r * 100 + (k % 3) * 8}" width="34" height="${48 - (k % 3) * 8}" fill="${['#6a6a6e','#8a5a3a','#4a5a6a'][k % 3]}"/>`).join('')).join('')}
+<rect x="800" y="480" width="700" height="220" fill="#4a3424"/><rect x="800" y="460" width="700" height="30" fill="#6a4a30"/>
+<rect x="1040" y="380" width="220" height="80" fill="#e8e0cc"/><path d="M1060 400h180M1060 420h180M1060 440h120" stroke="#7a6a54" stroke-width="3"/>
+<rect x="1100" y="180" width="300" height="220" fill="#c8dce0" opacity=".45"/>
+<circle cx="900" cy="440" r="20" fill="#d6b675"/>
+`);
+
+  bg.telegraph = interior('te', '#6a6050', '#3a3228', `
+<rect x="300" y="420" width="1000" height="280" fill="#4a3a2a"/><rect x="300" y="400" width="1000" height="30" fill="#6a4e34"/>
+<rect x="400" y="180" width="800" height="200" fill="#2a2a26"/>
+${Array.from({length: 4}, (_, r) => `<text x="440" y="${230 + r * 40}" font-family="Courier New,monospace" font-size="28" fill="#e8e0c0">${['COTTON  MAY  12.21  ▲', 'COTTON  JULY 12.05  ▼', 'COTTON  OCT  11.80  ▼', 'NEW YORK  CLOSE'][r]}</text>`).join('')}
+<rect x="1180" y="360" width="80" height="40" fill="#8a7a5a"/><path d="M1200 360l20-30 20 30" stroke="#2a2018" stroke-width="5" fill="none"/>
+`);
+
+  bg.cemetery = svg(`
+<rect width="1600" height="900" fill="url(#cm-sky)"/>
+<path d="M0 520Q800 480 1600 520V900H0Z" fill="#4a5a40"/>
+${tree(1380, 560, 1.4, '#2a3428')}${tree(140, 540, 1, '#2e3a2c')}
+${[[300, 560, 1], [520, 600, 1.2], [760, 570, .9], [980, 610, 1.3], [1200, 580, 1]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-40 120V0a40 40 0 0 1 80 0v120z" fill="#bdb8ac"/><path d="M-40 120V0a40 40 0 0 1 40-40" stroke="#e8e4da" stroke-width="4" fill="none"/></g>`).join('')}
+<rect x="640" y="760" width="320" height="60" fill="#3a2a1e"/>
+${Array.from({length: 30}, () => `<path d="M${(rnd() * 1600)|0} ${(rnd() * 500)|0}l-4 24" stroke="#c8d0d8" stroke-width="2" opacity=".5"/>`).join('')}
+`, sky('cm-sky', '#6a7078', '#a0a4a8'));
+
+  bg.tent = svg(`
+<rect width="1600" height="900" fill="url(#tn-sky)"/>
+<path d="M300 600L800 220L1300 600Z" fill="#c8a24a"/><path d="M800 220L1300 600H800Z" fill="#a8822a"/>
+${Array.from({length: 8}, (_, i) => `<path d="M800 220L${360 + i * 120} 600" stroke="#8a2a24" stroke-width="10"/>`).join('')}
+<path d="M800 220v-60" stroke="#2a2018" stroke-width="8"/><path d="M800 160l60 20-60 20z" fill="#c2352b"/>
+<rect x="740" y="480" width="120" height="120" fill="#1a1410"/>
+<rect y="600" width="1600" height="300" fill="#6a6a4a"/>
+${Array.from({length: 20}, () => `<circle cx="${(rnd() * 1600)|0}" cy="${(rnd() * 300)|0}" r="2" fill="#fff" opacity=".6"/>`).join('')}
+`, sky('tn-sky', '#2a2a40', '#7a5a6a'));
+
+  bg.church = interior('chu', '#7a6a58', '#4a3a2c', `
+<path d="M0 0H1600V180L800 60L0 180Z" fill="#5a4a3a"/>
+${lancet(160, 220, 120, 300, '#e8dcb0')}${lancet(1320, 220, 120, 300, '#e8dcb0')}
+<rect x="620" y="380" width="360" height="320" fill="#4a3424"/><rect x="600" y="360" width="400" height="30" fill="#6a4a30"/>
+<rect x="760" y="160" width="80" height="200" fill="#d8c8a0"/><path d="M800 180v120M760 220h80" stroke="#7a5a30" stroke-width="12"/>
+${Array.from({length: 4}, (_, r) => `<rect x="${60 + r * 20}" y="${560 + r * 40}" width="${480 - r * 40}" height="26" fill="#3a2a1e"/><rect x="${1060 + r * 20}" y="${560 + r * 40}" width="${480 - r * 40}" height="26" fill="#3a2a1e"/>`).join('')}
+<circle cx="800" cy="300" r="420" fill="url(#chu-g)"/>
+`, glow('chu-g', '#f3e6b0', .22));
+  function lancet(x, y, w, h, fill) { return `<path d="M${x} ${y + h}V${y + w * .55}Q${x} ${y} ${x + w / 2} ${y - w * .25}Q${x + w} ${y} ${x + w} ${y + w * .55}V${y + h}Z" fill="${fill}"/>`; }
+
+  bg.monument = svg(`
+<rect width="1600" height="900" fill="url(#mn-sky)"/>
+<path d="M0 520V320h220v200zM260 520V280h240v240zM1100 520V300h220v220zM1360 520V320h240v200z" fill="#8c7f6c"/>
+<rect y="520" width="1600" height="380" fill="#a59a83"/>
+<ellipse cx="800" cy="640" rx="420" ry="90" fill="#8a8070"/>
+<rect x="740" y="250" width="120" height="400" fill="#d4ccb8"/><rect x="700" y="620" width="200" height="50" fill="#c4bba6"/>
+<path d="M780 250v-80h40v80zM776 170a24 24 0 1 1 48 0z" fill="#d4ccb8"/><path d="M820 170l30-50" stroke="#d4ccb8" stroke-width="8"/>
+<path d="M740 250h40v400h-40z" fill="#fff" opacity=".25"/>
+`, sky('mn-sky', '#d8d2c0', '#efe8d4'));
+
+  ch.benjy = person({id: 'bj', w: 190, coat: '#6a6a60', lit: '#8a8a80', dark: '#3a3a34', shirt: '#e8e4da', ...pale, brow: '#d8c8a8', hy: 330, rx: 82, ry: 90, smile: 6,
+    hair: '<path d="M120 320Q120 236 200 232Q280 236 280 320Q260 270 200 268Q140 270 120 320Z" fill="#e6d8b4"/>', extra: '<ellipse cx="168" cy="328" rx="8" ry="6" fill="#7aa0c8"/><ellipse cx="232" cy="328" rx="8" ry="6" fill="#7aa0c8"/>'});
+  ch['caddy-woman'] = person({id: 'cw', w: 130, coat: '#1e1e24', lit: '#3a3a44', dark: '#0a0a0e', shirt: '#1e1e24', ...fair, brow: '#7a3e1e', hy: 340, rx: 60, ry: 78, smile: -4,
+    extra: '<ellipse cx="200" cy="268" rx="96" ry="16" fill="#141418"/><path d="M144 272q0-56 56-58q56 2 56 58z" fill="#141418"/><path d="M110 276Q200 300 290 276L300 420Q200 440 100 420Z" fill="#000" opacity=".35"/>'});
+  ch.shreve = person({id: 'sh', w: 170, coat: '#7a6a54', lit: '#9a8a70', dark: '#4a3e30', shirt: '#ece6d8', ...pale, brow: '#8a6a3a', hy: 345, rx: 80, ry: 80, smile: 6,
+    hair: '<path d="M126 330Q126 258 200 254Q274 258 274 330Q250 290 200 290Q150 290 126 330Z" fill="#c8a060"/>', extra: '<circle cx="171" cy="343" r="20" fill="none" stroke="#2a2a2a" stroke-width="4"/><circle cx="229" cy="343" r="20" fill="none" stroke="#2a2a2a" stroke-width="4"/>'});
+  ch.gerald = person({id: 'ge', w: 165, coat: '#e8e2d2', lit: '#ffffff', dark: '#a8a290', shirt: '#2a3a5a', ...fair, brow: '#3a2a1c', hy: 330, rx: 62, ry: 82, smile: 10,
+    hair: '<path d="M138 320Q140 246 200 242Q260 246 262 320Q246 272 200 272Q160 270 138 320Z" fill="#2a1e14"/>', extra: '<path d="M60 560h280" stroke="#2a3a5a" stroke-width="18"/>'});
+  ch.girl = person({id: 'gi', kid: .55, w: 110, coat: '#6a4a3a', lit: '#8a6a54', dark: '#3a2a20', shirt: '#6a4a3a', skin: '#d8a888', skinD: '#b08068', brow: '#1a1410', hy: 355, rx: 66, ry: 76, smile: 0,
+    hair: '<path d="M134 350Q126 262 200 256Q274 262 266 350Q250 296 200 296Q150 296 134 350Z" fill="#1a1410"/>', extra: '<rect x="250" y="640" width="70" height="40" rx="10" fill="#d9a24a"/>'});
+  ch.dalton = person({id: 'da', w: 175, coat: '#8a7a5a', lit: '#aa9a78', dark: '#4a4030', shirt: '#d8d0bc', ...{skin: '#d09878', skinD: '#a87058'}, brow: '#2a1a10', hy: 335, rx: 66, ry: 82, smile: 2,
+    hair: '<path d="M136 320Q140 246 200 242Q260 246 264 320Q246 276 200 276Q156 276 136 320Z" fill="#2a1a10"/>', extra: '<path d="M60 600q140-40 280 0" stroke="#5a4a30" stroke-width="10" fill="none"/>'});
+  ch.herbert = person({id: 'he', w: 160, coat: '#3a3a4a', lit: '#5a5a6e', dark: '#1a1a24', shirt: '#ece6d8', ...fair, brow: '#2a2020', hy: 335, rx: 64, ry: 80, smile: 14,
+    collar: '<path d="M200 492l-40 10 40 100 40-100z" fill="#ece6d8"/><path d="M186 500l14 10 14-10-14 12z" fill="#7a1a2a"/>',
+    hair: '<path d="M136 318Q140 248 200 244Q260 248 264 318Q240 270 200 270Q160 270 136 318Z" fill="#1a1410"/>', extra: '<path d="M178 386q22 8 44 0" stroke="#1a1410" stroke-width="5" fill="none"/>'});
+  ch.natalie = person({id: 'na', kid: .7, w: 115, coat: '#c8a8c0', lit: '#e8c8e0', dark: '#8a6a84', shirt: '#c8a8c0', ...fair, brow: '#4a2a1a', hy: 350, rx: 64, ry: 76, smile: 6,
+    hair: '<path d="M132 360Q124 262 200 256Q276 262 268 360Q256 296 200 294Q144 296 132 360Z" fill="#4a2a1a"/>'});
+  ch.deacon = person({id: 'de', w: 150, coat: '#4a4a6a', lit: '#6a6a8a', dark: '#24243a', shirt: '#e8e0cc', ...deep, brow: '#d8d0c4', hy: 340, rx: 62, ry: 80, smile: 8,
+    extra: '<path d="M132 300h136v-26q-68-30-136 0z" fill="#4a4a6a"/><rect x="132" y="294" width="136" height="12" fill="#d6b675"/><path d="M110 560h180" stroke="#d6b675" stroke-width="6"/>'});
+  ch.earl = person({id: 'ea', w: 175, coat: '#8a8478', lit: '#aaa498', dark: '#4a463e', shirt: '#ece6d8', ...fair, brow: '#8a8478', hy: 340, rx: 72, ry: 80, smile: 0,
+    hair: '<path d="M134 320Q140 266 200 262Q260 266 266 320Q240 290 200 290Q160 290 134 320Z" fill="#b8b2a4"/>', extra: '<rect x="150" y="560" width="100" height="240" fill="#d8d0bc" opacity=".6"/>'});
+  ch.shegog = person({id: 'sg', kid: .82, w: 120, coat: '#2a2a2e', lit: '#4a4a50', dark: '#121214', shirt: '#ece6d8', ...deep, brow: '#1a120c', hy: 340, rx: 64, ry: 84, smile: 0,
+    hair: '<path d="M140 320Q142 256 200 252Q258 256 260 320Q240 286 200 286Q160 286 140 320Z" fill="#3a3a3a"/>'});
+  ch.showman = person({id: 'sm', w: 155, coat: '#4a3a2e', lit: '#6a5a4a', dark: '#2a1e16', shirt: '#ece6d8', ...fair, brow: '#2a1a10', hy: 335, rx: 62, ry: 80, smile: 12,
+    collar: '<path d="M200 492l-40 10 40 100 40-100z" fill="#ece6d8"/><path d="M200 500l-12 14 12 80 12-80z" fill="#d0201a"/>',
+    hair: '<path d="M138 318Q140 248 200 244Q260 248 262 318Q240 268 200 268Q160 268 138 318Z" fill="#1a1410"/>'});
+
   return {bg, ch};
 })();

@@ -159,3 +159,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage[data-mem="1908"] #bgs{filter:sepia(.45) saturate(.8)}
 #stage[data-mem="1900n"] #bgs::after{opacity:.4}
 #mem{background:#000000a0;padding:4px 12px;border-radius:0 3px 3px 0}
+
+#hudx{position:absolute;top:58px;right:max(16px,3vw);z-index:5;display:flex;gap:10px;font-family:"ZCOOL XiaoWei",serif;font-size:18px}
+#hudx span:empty{display:none}
+#hudx span{background:#000000a0;padding:4px 12px;border-radius:3px;color:var(--bone)}
+#clock.go{animation:fade 1s}
+#ledger{color:#d6b675!important}
+.chap{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px}
+.chap a{color:var(--dim);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.chap a:hover{color:var(--bone)}
+.chap a.cur{color:var(--bone);border-color:var(--rust)}
+.next{display:inline-block;margin-top:4px;color:#d6b675;text-decoration:none;padding:12px 0;font-size:17px}

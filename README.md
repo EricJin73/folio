@@ -9,7 +9,7 @@
 | 作品 | 原著 | 目录 |
 |---|---|---|
 | 墙中之鼠 | H. P. 洛夫克拉夫特，1924 | [rats-in-the-walls/](rats-in-the-walls/) |
-| 喧哗与骚动 · 第一章 班吉 | 威廉·福克纳，1929 | [sound-and-the-fury/](sound-and-the-fury/) |
+| 喧哗与骚动（全四章） | 威廉·福克纳，1929 | [sound-and-the-fury/](sound-and-the-fury/) |
 
 ## 添加一本新小说
 

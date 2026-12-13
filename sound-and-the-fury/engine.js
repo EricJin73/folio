@@ -33,7 +33,7 @@ function build(order) {
 }
 build('book');
 
-const fresh = () => ({i: 0, order: 'book', mem: null, mems: [], san: 100, clues: [], bg: null, chars: {}, amb: 'none', rats: 0, dream: false, ex: null, seen: [], log: []});
+const fresh = () => ({i: 0, order: 'book', mem: null, mems: [], clock: '', ledger: [], san: 100, clues: [], bg: null, chars: {}, amb: 'none', rats: 0, dream: false, ex: null, seen: [], log: []});
 let st = fresh();
 let mode = 'title'; // title | line | choice | explore | card | end
 let typing = null, full = '', curHtml = '', auto = false, autoT = null;
@@ -189,6 +189,13 @@ function applyMem(cue) {
   const c = $('#cue');
   if (cue) { c.textContent = cue; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); }
 }
+function applyHud(tick) {
+  const c = $('#clock');
+  if (c) { c.textContent = st.clock || ''; if (tick) { c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); } }
+  const l = $('#ledger');
+  if (l) { const t = st.ledger.reduce((a, x) => a + x[0], 0); l.textContent = st.ledger.length ? `账：${t < 0 ? "−" : ""}$${Math.abs(t)}` : ''; }
+  const j = $('#bJournal'); if (j) j.hidden = !(BOOK.ledger || Object.keys(CLUES).length);
+}
 function applyMood() {
   $('#stage').classList.toggle('dream', !!st.dream);
   $('#san').hidden = BOOK.sanity === false;
@@ -250,6 +257,11 @@ function run() {
     if (n.mem) {
       st.mem = n.mem; if (!st.mems.includes(n.mem)) st.mems.push(n.mem);
       st.chars = {}; drawChars(); applyMem(n.cue);
+    }
+    if (n.clock !== undefined) { st.clock = n.clock; applyHud(true); }
+    if (n.money !== undefined) {
+      st.ledger.push([n.money, n.why || '']); applyHud();
+      toast(`杰生的账 ${n.money > 0 ? '+' : '−'}$${Math.abs(n.money)}${n.why ? ' · ' + n.why : ''}`, n.money < 0);
     }
     if (n.bg !== undefined) { st.bg = n.bg; setBg(n.bg); }
     if (n.dream !== undefined) { st.dream = n.dream; applyMood(); }
@@ -399,7 +411,11 @@ function showEnd(id) {
 const panelOpen = () => !$('#panel').hidden;
 function openPanel(kind) {
   $('#panel').hidden = false;
-  if (kind === 'journal') {
+  if (kind === 'journal' && BOOK.ledger) {
+    const t = st.ledger.reduce((a, x) => a + x[0], 0);
+    $('#ptitle').textContent = `杰生的账 · 合计 ${t < 0 ? "−" : ""}$${Math.abs(t)}`;
+    $('#pbody').innerHTML = st.ledger.length ? st.ledger.map(([m, w]) => `<div class="clue"><b>${m > 0 ? '+' : '−'}$${Math.abs(m)}</b><p>${esc(w)}</p></div>`).join('') : '<p class="log">还没有记账。</p>';
+  } else if (kind === 'journal') {
     $('#ptitle').textContent = `手记 · ${st.clues.length} / ${Object.keys(CLUES).length}`;
     $('#pbody').innerHTML = Object.keys(CLUES).map((id) => st.clues.includes(id)
       ? `<div class="clue"><b>${esc(CLUES[id][0])}</b><p>${esc(CLUES[id][1])}</p></div>`
@@ -422,7 +438,7 @@ const closePanel = () => { $('#panel').hidden = true; };
 // ---------- 启动 / 恢复 ----------
 function restore() {
   bgs.innerHTML = ''; $('#chars').innerHTML = '';
-  setBg(st.bg, true); drawChars(); applyMood(); applyMem();
+  setBg(st.bg, true); drawChars(); applyMood(); applyMem(); applyHud();
   audio.amb(st.amb); audio.rats(st.rats); audio.heart(st.san < 40);
 }
 function begin(data) {

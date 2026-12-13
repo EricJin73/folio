@@ -17,6 +17,7 @@
   <div id="vig"></div>
   <div id="flash"></div>
   <div id="mem"></div>
+  <div id="hudx"><span id="clock"></span><span id="ledger"></span></div>
   <div id="cue"></div>
   <div id="spots"></div>
 
@@ -66,6 +67,7 @@
         <button id="tTime" hidden>按时间重排阅读</button>
         <button id="tEnds" hidden>结局 <span id="tEndN"></span></button>
       </div>
+      <nav class="chap"><a href="./" data-c="1">一 班吉</a><a href="2.html" data-c="2">二 昆丁</a><a href="3.html" data-c="3">三 杰生</a><a href="4.html" data-c="4">四 迪尔西</a></nav>
       <p class="hint">班吉的意识在不同年份间跳跃。每个年份有自己的颜色，左上角会标出年份。<br>点击或按空格推进 · 建议开启声音</p>
       <a class="back" href="../">← Folio 书架</a>
     </div>
@@ -81,12 +83,14 @@
         <button id="eTime" hidden>按时间重排，再读一遍</button>
         <button id="eAgain">按原书顺序重读</button>
         <button id="eTitleBtn">回到标题</button>
+        <a id="eNext" class="next" href="2.html">下一章 →</a>
       </div>
     </div>
   </section>
 </main>
 <script src="art.js"></script>
 <script src="story.js"></script>
+<script>document.querySelectorAll('.chap a').forEach(a=>a.classList.toggle('cur',a.dataset.c==String(window.BOOK.chapter||1)));{const n=document.getElementById('eNext'),c=window.BOOK.chapter||1;if(c>=4)n.remove();else n.href=(c+1)+'.html';}</script>
 <script src="engine.js"></script>
 </body>
 </html>
