@@ -173,3 +173,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 #mem:empty{display:none}
 .chap{gap:4px 12px}.chap a{font-size:14px;padding:3px 0}
+
+.menu button.primary{border-color:var(--rust,#a33);color:#fff;font-weight:700}

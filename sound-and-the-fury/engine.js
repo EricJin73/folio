@@ -462,13 +462,16 @@ function toTitle() {
   st.chars = {}; drawChars();
   setBg(BOOK.titleBg || 'priory');
   const sv = store.get(KEY);
-  $('#tCont').hidden = !(sv && sv.i > 0);
+  const has = !!(sv && sv.i > 0), tc = $('#tCont'), ts = $('#tStart');
+  tc.hidden = !has; tc.textContent = '继续阅读'; tc.classList.toggle('primary', has);
+  ts.textContent = has ? '从头开始' : '开始';
+  if (has) ts.parentNode.insertBefore(tc, ts); else ts.parentNode.insertBefore(ts, tc);
   const got = store.get(EKEY) || [];
   $('#tEndN').textContent = `${got.length} / ${Object.keys(ENDS).length}`;
   const tt = $('#tTime'); if (tt) tt.hidden = !store.get(OKEY);
   st.mem = null; applyMem();
   $('#title').hidden = false;
-  $('#tStart').focus({preventScroll: true});
+  (has ? tc : ts).focus({preventScroll: true});
 }
 
 // ---------- 事件 ----------

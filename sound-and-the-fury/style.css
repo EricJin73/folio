@@ -170,3 +170,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chap a:hover{color:var(--bone)}
 .chap a.cur{color:var(--bone);border-color:var(--rust)}
 .next{display:inline-block;margin-top:4px;color:#d6b675;text-decoration:none;padding:12px 0;font-size:17px}
+
+.menu button.primary{border-color:var(--rust,#a33);color:#fff;font-weight:700}

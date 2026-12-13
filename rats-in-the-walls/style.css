@@ -128,3 +128,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes blink{0%,46%,50%,100%{opacity:1}48%{opacity:0}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.menu button.primary{border-color:var(--rust,#a33);color:#fff;font-weight:700}
