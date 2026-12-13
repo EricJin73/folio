@@ -22,3 +22,4 @@ for c in r.get('candidates', []):
         elif 'text' in p:
             print('text:', p['text'][:200])
 print('usage:', r.get('usageMetadata'))
+if not n: print('NO AUDIO:', json.dumps({k: v for k, v in r.items() if k != 'usageMetadata'}, ensure_ascii=False)[:800])
