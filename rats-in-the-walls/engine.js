@@ -139,13 +139,13 @@ function drawChars(speaker) {
   for (const id in want) {
     const c = want[id], art = c.v ? id + '-' + c.v : id;
     let el = wrap.querySelector(`.ch[data-id="${id}"]`);
-    if (!el) { el = document.createElement('div'); el.dataset.id = id; wrap.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); }
+    if (!el) { el = document.createElement('div'); el.dataset.id = id; wrap.appendChild(el); }
     if (el.dataset.art !== art || el.dataset.cu !== String(!!custom['char:' + art])) {
       const cu = custom['char:' + art] || custom['char:' + id];
       el.innerHTML = cu ? `<img alt="" src="${esc(cu)}">` : (ART.ch[art] || ART.ch[id] || '');
       el.dataset.art = art; el.dataset.cu = String(!!custom['char:' + art]);
     }
-    el.className = `ch ${c.at} ${id === 'cat' ? 'cat' : ''} ${el.classList.contains('on') ? 'on' : ''}`;
+    el.className = `ch ${c.at} ${id === 'cat' ? 'cat' : ''} on`;
   }
   if (speaker !== undefined) {
     const sid = NAME2ID[speaker];

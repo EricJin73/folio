@@ -60,7 +60,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 40px;color:#6d675b
       <div class="meta">
         <h2>${esc(b.title)}</h2>
         <p class="en">${esc(b.en)}</p>
-        <p class="by">${esc(b.author)} · ${esc(b.year)} · 选自《${esc(b.from)}》</p>
+        <p class="by">${esc(b.author)} · ${esc(b.year)} · ${esc(b.from)}</p>
         <p class="bl">${esc(b.blurb)}</p>
         <ul class="tags">${b.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <span class="play">开始阅读</span>

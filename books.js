@@ -6,10 +6,22 @@ window.BOOKS = [
     en: 'The Rats in the Walls',
     author: 'H. P. 洛夫克拉夫特',
     year: 1924,
-    from: '克苏鲁神话 Ⅱ',
+    from: '选自《克苏鲁神话 Ⅱ》',
     blurb: '一个美国老人买回祖上的英格兰隐修院。入住第七天，他的猫开始盯着墙看。墙里有老鼠在跑，可除了他和猫，谁也听不见。',
     tags: ['恐怖', '克苏鲁', '约 40 分钟', '2 个结局'],
     sky: ['#08121a', '#3a4945'],
     cover: '<circle cx="150" cy="70" r="22" fill="#efe8cc"/><path d="M0 250L30 214L110 206L180 210L196 232L186 300H0Z" fill="#0c1110"/><path d="M40 214V176h70v30zM96 176V96h22v80z" fill="#0c1110"/><path d="M93 96L107 70L121 96Z" fill="#0c1110"/><rect x="102" y="116" width="5" height="12" fill="#e2bd62"/><rect x="60" y="186" width="5" height="10" fill="#e2bd62"/><g fill="#c2352b"><circle cx="40" cy="272" r="2.4"/><circle cx="48" cy="272" r="2.4"/><circle cx="150" cy="284" r="2"/><circle cx="157" cy="284" r="2"/></g>'
+  },
+  {
+    path: 'sound-and-the-fury/',
+    title: '喧哗与骚动',
+    en: 'The Sound and the Fury',
+    author: '威廉·福克纳',
+    year: 1929,
+    from: '第一章 · 班吉（其余三章制作中）',
+    blurb: '1928 年 4 月 7 日，班吉三十三岁。他不会说话，分不清过去和现在：一根钉子、一团炉火、一句“球童”，都能把他带回凯蒂身边。每个年份一种颜色，读完可以按时间重排。',
+    tags: ['意识流', '经典', '约 30 分钟', '可按时间重排'],
+    sky: ['#9aa4a6', '#d9a441'],
+    cover: '<path d="M0 210H200V300H0Z" fill="#5d7449"/>' + Array.from({length: 9}, (_, i) => `<rect x="${i * 24}" y="170" width="5" height="80" fill="#3a3024"/>`).join('') + '<path d="M0 190H200M0 225H200" stroke="#3a3024" stroke-width="3"/><circle cx="40" cy="186" r="6" fill="#f0e4d0"/><circle cx="96" cy="196" r="5" fill="#d9a7b8"/><circle cx="150" cy="184" r="6" fill="#f0e4d0"/><rect x="150" y="90" width="2" height="60" fill="#e8e2d0"/><path d="M152 92l20 7-20 7z" fill="#c2352b"/>'
   }
 ];
