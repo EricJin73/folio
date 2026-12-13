@@ -40,11 +40,6 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 64px}
 .tags li{font-size:13px;padding:2px 10px;border:1px solid #ebe3d033;border-radius:20px;color:var(--dim)}
 .play{display:inline-block;margin-top:16px;padding:10px 26px;background:var(--ox);color:#fff;font-size:16px;border-radius:2px}
 .soon{margin:22px 0 0;color:var(--dim);font-size:15px}
-.resume{max-width:1240px;margin:0 auto;padding:8px max(16px,6vw) 48px;color:var(--dim);display:grid;gap:8px;font-size:15px}
-.resume div{display:flex;gap:8px;max-width:420px}
-.resume input{flex:1;font:15px ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:6px;border:1px solid #ffffff30;background:#0006;color:var(--bone)}
-.resume button{font:inherit;padding:8px 16px;border-radius:6px;border:1px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer}
-.resume small{color:#c9846f}
 footer{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 40px;color:#6d675b;font-size:13px}
 @media(max-width:560px){.book{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:8px 0}.meta p.bl{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -59,22 +54,6 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 40px;color:#6d675b
   <section class="shelf" id="shelf"></section>
   <p class="soon">更多小说陆续加入。</p>
 </main>
-<section class="resume">
-  <label for="code">换了设备？输入进度码接着读</label>
-  <div><input id="code" placeholder="如 dubliners/15:342" autocomplete="off"><button id="codeGo">前往</button></div>
-  <small id="codeMsg"></small>
-</section>
-<script>
-(() => {
-  const go = () => {
-    const m = /^\s*([\w-]+)\/(\d+)\s*[:：]\s*(\d+)(t?)\s*$/.exec(document.getElementById('code').value);
-    if (!m) { document.getElementById('codeMsg').textContent = '格式应该像 dubliners/15:342（在书里点"进度"可以看到）'; return; }
-    location.href = `${m[1]}/${m[2] === '1' ? 'index' : m[2]}.html#at=${m[3]}${m[4]}`;
-  };
-  document.getElementById('codeGo').onclick = go;
-  document.getElementById('code').onkeydown = (e) => { if (e.key === 'Enter') go(); };
-})();
-</script>
 
 
 <script src="books.js"></script>

@@ -182,7 +182,3 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seek .sq{margin:0;min-height:5.2em;max-height:8em;overflow:auto;opacity:.9;line-height:1.7}
 .seek .sb{display:flex;gap:6px;align-items:center;justify-content:space-between}
 .seek .sb span{font-size:13px;opacity:.7;text-align:center;flex:1}
-.seek hr{width:100%;border:0;border-top:1px solid #ffffff22;margin:4px 0}
-.seek .sh{margin:0;font-size:13px;opacity:.7}
-.seek .row{display:flex;gap:8px}
-.seek .row code,.seek .row input{flex:1;font:15px/1.4 ui-monospace,Consolas,monospace;padding:6px 10px;border-radius:6px;background:#0006;border:1px solid #ffffff30;color:inherit;user-select:all;-webkit-user-select:all}
