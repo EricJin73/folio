@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墙中之鼠</title>
+<meta name="claude:search" content="洛夫克拉夫特《墙中之鼠》改编的互动视觉小说：点击推进剧情，在关键处做选择，在地下洞窟中自由调查，理智值会随所见之物下降并决定结局。哥特式夜色画面，角色立绘、对话框、线索手记与程序化音效。类似 galgame / 恐怖文字冒险游戏。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="bgs"></div>
+  <div id="chars"></div>
+  <div id="tint"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="spots"></div>
+
+  <header id="hud" hidden>
+    <div id="san" title="理智"><span>理智</span><b id="sanv">100</b><i><em id="sanbar"></em></i></div>
+    <nav>
+      <button id="bJournal">手记</button>
+      <button id="bLog">回顾</button>
+      <button id="bAuto">自动</button>
+      <button id="bMute">声音</button>
+      <button id="bMenu">标题</button>
+    </nav>
+  </header>
+
+  <section id="box" hidden>
+    <div id="name"></div>
+    <p id="text"></p>
+    <span id="next"></span>
+  </section>
+
+  <div id="choices"></div>
+
+  <div id="card" hidden>
+    <small id="cnum"></small>
+    <h2 id="ctitle"></h2>
+    <p id="csub"></p>
+  </div>
+
+  <div id="toast"></div>
+
+  <section id="panel" hidden>
+    <div class="pin">
+      <header><h3 id="ptitle"></h3><button id="pclose">关闭</button></header>
+      <div id="pbody"></div>
+    </div>
+  </section>
+
+  <section id="title">
+    <div class="tin">
+      <p class="pre">H. P. 洛夫克拉夫特 · 克苏鲁神话 Ⅱ</p>
+      <h1>墙中之鼠</h1>
+      <p class="en">The Rats in the Walls</p>
+      <div class="menu">
+        <button id="tStart">开始</button>
+        <button id="tCont" hidden>继续</button>
+        <button id="tEnds">结局 <span id="tEndN"></span></button>
+      </div>
+      <p class="hint">点击或按空格推进 · 建议开启声音</p>
+    </div>
+  </section>
+
+  <section id="ending" hidden>
+    <div class="tin">
+      <p class="pre">结局</p>
+      <h1 id="eTitle"></h1>
+      <p id="eDesc" class="en"></p>
+      <p id="eStat" class="stat"></p>
+      <div class="menu">
+        <button id="eAgain">再来一次</button>
+        <button id="eTitleBtn">回到标题</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="art.js"></script>
+<script src="story.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
