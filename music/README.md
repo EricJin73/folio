@@ -1,6 +1,6 @@
 # 背景音乐
 
-来自 OpenTracks（原 DOVA-SYNDROME），已统一响度，转为 56 kbps 单声道 MP3。
+来自 OpenTracks（原 DOVA-SYNDROME），每首截取中段 60 秒循环播放（播放器交叉淡化衔接），统一响度，56 kbps 单声道 MP3。
 
 | 文件 | 曲目 | 作者 | 用在 |
 |---|---|---|---|

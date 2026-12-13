@@ -73,7 +73,7 @@ const audio = (() => {
   const players = {}, MUSIC_VOL = .55;
   const switchTo = (want) => {
     const t = ctx.currentTime, old = curMood && players[curMood];
-    if (old) { old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 2.5); const m = curMood; setTimeout(() => { if (curMood !== m) old.el.a.pause(); }, 2700); }
+    if (old) { old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 4); const m = curMood; setTimeout(() => { if (curMood !== m) old.el.a.pause(); }, 4200); }
     curMood = want;
     if (!want) return;
     let p = players[want];
@@ -81,18 +81,20 @@ const audio = (() => {
       const list = PLAYLIST[want], g = ctx.createGain();
       g.gain.value = 0; g.connect(master);
       p = players[want] = {g, i: Math.random() * list.length | 0, el: null};
-      // 每段在结尾前 XF 秒接上下一段（同一首或下一首），交叉淡化，不留空白
-      const XF = 5;
+      // 每首是 60 秒的循环片段；结尾前 XF 秒开始等功率交叉淡化到下一遍，音量不起伏
+      const XF = 6, N = 64;
+      const UP = new Float32Array(N).map((_, k) => Math.sin(k / (N - 1) * Math.PI / 2)), DOWN = UP.slice().reverse();
+      const curve = (gn, c) => { const t = ctx.currentTime; gn.gain.cancelScheduledValues(t); gn.gain.setValueCurveAtTime(c, t, XF); };
       const startEl = () => {
         const a = new Audio(), sg = ctx.createGain(), el = {a, sg, x: false};
         a.preload = 'auto'; a.src = (BOOK.musicBase || '../music/') + list[p.i] + '.mp3';
         sg.gain.value = p.el ? 0 : 1; sg.connect(g);
         try { ctx.createMediaElementSource(a).connect(sg); } catch (e) {}
-        if (p.el) { const t = ctx.currentTime; sg.gain.setValueAtTime(0, t); sg.gain.linearRampToValueAtTime(1, t + XF); }
+        if (p.el) curve(sg, UP);
         const next = () => {
           if (el.x) return; el.x = true;
           p.i = (p.i + 1) % list.length;
-          const t = ctx.currentTime; sg.gain.cancelScheduledValues(t); sg.gain.setValueAtTime(sg.gain.value, t); sg.gain.linearRampToValueAtTime(0, t + XF);
+          curve(sg, DOWN);
           setTimeout(() => { a.pause(); sg.disconnect(); }, XF * 1000 + 400);
           p.el = startEl(); if (curMood === want) p.el.a.play().catch(() => {});
         };
@@ -102,7 +104,7 @@ const audio = (() => {
       };
       p.el = startEl();
     }
-    p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value, t); p.g.gain.linearRampToValueAtTime(MUSIC_VOL, t + 3);
+    p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value, t); p.g.gain.linearRampToValueAtTime(MUSIC_VOL, t + 4);
     p.el.a.play().catch(() => {});
   };
   const amb = (type) => {
