@@ -31,7 +31,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 64px}
 .cover{position:relative;aspect-ratio:2/3;border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:inset 6px 0 0 #00000055,0 10px 24px #000a;transition:transform .25s}
 .book:hover .cover{transform:translateY(-6px) rotate(-1deg)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
-.cover b{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 clamp(22px,3vw,30px)/1.1 "ZCOOL XiaoWei",serif;text-shadow:0 2px 10px #000}
+.cover .au{position:absolute;top:7%;left:0;right:0;text-align:center;font:italic 500 clamp(10px,1.2vw,13px)/1 "Noto Serif SC",serif;letter-spacing:.18em;color:#f3ead6cc;text-shadow:0 1px 6px #000}
+.cover .ti{position:absolute;left:8%;right:8%;bottom:7%;display:grid;justify-items:center;gap:5px;text-align:center}
+.cover .ti b{font:400 clamp(22px,3vw,30px)/1.1 "ZCOOL XiaoWei",serif;letter-spacing:.08em;color:#f6efdd;text-shadow:0 2px 12px #000}
+.cover .ti small{font:italic 500 clamp(10px,1.15vw,13px)/1.2 "Cormorant Garamond",Georgia,serif;color:#e9dfc8bb}
+.cover .ti span{margin-top:4px;padding-top:5px;border-top:1px solid #f3ead644;font:600 8px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.35em;color:#e9dfc888}
 .meta h2{font-family:"ZCOOL XiaoWei",serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.1;margin:4px 0 2px}
 .meta .en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--dim);font-size:19px;margin:0}
 .meta .by{margin:10px 0 0;font-size:14px;color:var(--dim)}
@@ -63,8 +67,9 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 40px;color:#6d675b
   document.getElementById('shelf').innerHTML = window.BOOKS.map((b, i) => `
     <a class="book" href="${esc(b.path)}">
       <div class="cover">
-        <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${esc(b.sky[0])}"/><stop offset="1" stop-color="${esc(b.sky[1])}"/></linearGradient></defs><rect width="200" height="300" fill="url(#s${i})"/>${b.cover || ''}</svg>
-        <b>${esc(b.title)}</b>
+        <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${esc(b.sky[0])}"/><stop offset="1" stop-color="${esc(b.sky[1])}"/></linearGradient></defs><rect width="200" height="300" fill="url(#s${i})"/>${b.cover || ''}<defs><filter id="g${i}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .13 0"/></filter><radialGradient id="v${i}" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><linearGradient id="t${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient><linearGradient id="sp${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="200" height="300" fill="url(#v${i})"/><rect y="196" width="200" height="104" fill="url(#t${i})"/><rect width="200" height="300" filter="url(#g${i})"/><rect width="14" height="300" fill="url(#sp${i})"/><rect x="9" y="7" width="184" height="286" fill="none" stroke="#f3ead6" stroke-opacity=".22" stroke-width=".8"/></svg>
+        <i class="au">${esc(b.author)}</i>
+        <div class="ti"><b>${esc(b.title)}</b><small>${esc(b.en)}</small><span>FOLIO</span></div>
       </div>
       <div class="meta">
         <h2>${esc(b.title)}</h2>
