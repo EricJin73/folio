@@ -49,13 +49,11 @@ Object.keys(ART.bg).forEach((id) => probe('bg', id, 'jpg'));
 Object.keys(ART.ch).forEach((id) => probe('char', id, 'png'));
 
 // ---------- 音频（WebAudio 程序化） ----------
-const MOODS = {
-  warm: {root: 196, bar: 5.2, step: .65, dens: .45, chords: [[0, 4, 7, 11], [-3, 4, 7, 12], [5, 9, 12, 16], [2, 7, 11, 14]], scale: [0, 2, 4, 7, 9, 12, 14]},
-  soft: {root: 174.6, bar: 6, step: .8, dens: .35, chords: [[0, 4, 7, 14], [-3, 0, 4, 9], [5, 9, 12, 16], [-5, 2, 7, 11]], scale: [0, 2, 4, 7, 9, 12]},
-  snow: {root: 233.1, bar: 8, step: 1.1, dens: .22, chords: [[0, 4, 7, 14], [-3, 4, 9, 12], [-7, 0, 4, 9], [-5, 2, 7, 11]], scale: [0, 2, 4, 7, 9, 12, 14, 16]},
-  night: {root: 164.8, bar: 6.5, step: .9, dens: .28, chords: [[0, 3, 7, 10], [-4, 0, 3, 7], [5, 8, 12, 15], [-2, 2, 5, 10]], scale: [0, 3, 5, 7, 10, 12]}
+const PLAYLIST = {
+  warm: ['warm-traumerei'], kitchen: ['kitchen-fireside'], soft: ['soft-gymnopedie1'],
+  night: ['night-gnossienne1'], snow: ['snow-clairdelune'], party: ['party-waltz64-3']
 };
-const MOOD_OF = {day: 'warm', party: 'warm', kitchen: 'warm', stream: 'soft', wind: 'soft', night: 'night', rain: 'night', snow: 'snow'};
+const MOOD_OF = {day: 'warm', kitchen: 'kitchen', stream: 'soft', wind: 'soft', night: 'night', rain: 'night', party: 'party', snow: 'snow'};
 const audio = (() => {
   let ctx, master, noiseBuf, ambBus = null, ambSrc = [], ratsT = null, ratsLvl = 0, heartT = null;
   let muted = !!store.get(MKEY);
@@ -69,51 +67,33 @@ const audio = (() => {
     amb(st.amb); rats(st.rats); heart(st.san < 40 && mode !== 'title');
   };
   const noise = () => { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
-  let curMood = null;
+  // 背景音乐：公版钢琴录音（music/），按情绪选曲。
+  // 情绪切换先等 3.5 秒（避免回忆闪回时频繁换曲）；回到之前的情绪时从原来的位置接着放。
+  let curMood = null, pend = null;
+  const players = {}, MUSIC_VOL = .55;
+  const switchTo = (want) => {
+    const t = ctx.currentTime, old = curMood && players[curMood];
+    if (old) { old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 2.5); const m = curMood; setTimeout(() => { if (curMood !== m) old.a.pause(); }, 2700); }
+    curMood = want;
+    if (!want) return;
+    let p = players[want];
+    if (!p) {
+      const list = PLAYLIST[want], a = new Audio(), g = ctx.createGain();
+      p = players[want] = {a, g, i: Math.random() * list.length | 0};
+      a.preload = 'auto'; a.src = (BOOK.musicBase || '../music/') + list[p.i] + '.mp3';
+      g.gain.value = 0; g.connect(master);
+      try { ctx.createMediaElementSource(a).connect(g); } catch (e) { return; }
+      a.onended = () => { p.i = (p.i + 1) % list.length; a.src = (BOOK.musicBase || '../music/') + list[p.i] + '.mp3'; a.play().catch(() => {}); };
+    }
+    p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(p.g.gain.value, t); p.g.gain.linearRampToValueAtTime(MUSIC_VOL, t + 3);
+    p.a.play().catch(() => {});
+  };
   const amb = (type) => {
     if (!ctx) return;
     const want = type && type !== 'none' ? (MOOD_OF[type] || 'soft') : null;
-    if (ambBus && want === curMood) return; // 同一种情绪就接着放，不重启
-    curMood = want;
-    const t = ctx.currentTime;
-    if (ambBus) { const old = ambBus, srcs = ambSrc; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0, t + 1.5); setTimeout(() => { srcs.forEach((s) => { try { s.stop(); } catch (e) {} }); old.disconnect(); }, 1700); }
-    ambBus = null; ambSrc = [];
-    if (!type || type === 'none') return;
-    const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
-    g.gain.linearRampToValueAtTime(.5, t + 3);
-    const nz = (ft, fr, q, v) => { const n = noise(), f = ctx.createBiquadFilter(), gg = ctx.createGain(); f.type = ft; f.frequency.value = fr; f.Q.value = q; gg.gain.value = v; n.connect(f); f.connect(gg); gg.connect(g); n.start(); ambSrc.push(n); return gg; };
-    const lfo = (target, rate, depth) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = rate; og.gain.value = depth; o.connect(og); og.connect(target); o.start(); ambSrc.push(o); };
-    // 柔和的程序化 BGM：慢和弦铺底 + 稀疏的钢琴式单音 + 一点回声
-    const mood = MOODS[MOOD_OF[type] || 'soft'];
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; lp.connect(g);
-    const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
-    dl.delayTime.value = .42; fb.gain.value = .32; wet.gain.value = .35;
-    dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(lp);
-    const hz = (semi) => mood.root * Math.pow(2, semi / 12);
-    const pad = (fr, t, dur) => {
-      const vg = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
-      vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(.045, t + 1.8); vg.gain.setValueAtTime(.045, t + dur); vg.gain.linearRampToValueAtTime(0, t + dur + 2);
-      [['sine', 0], ['triangle', 6]].forEach(([ty, de]) => { const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr; o.detune.value = de; o.connect(f); o.start(t); o.stop(t + dur + 2.1); });
-      f.connect(vg); vg.connect(lp);
-    };
-    const pluck = (fr, t, v) => {
-      const vg = ctx.createGain();
-      vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(v, t + .012); vg.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
-      [[1, 1], [2, .25], [3, .06]].forEach(([m, a]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = fr * m; og.gain.value = a; o.connect(og); og.connect(vg); o.start(t); o.stop(t + 2.7); });
-      vg.connect(lp); vg.connect(dl);
-    };
-    let ci = 0, chordT = t + .2, noteT = t + 1.5;
-    const sched = () => {
-      const now = ctx.currentTime;
-      while (chordT < now + .8) { mood.chords[ci % mood.chords.length].forEach((sm) => pad(hz(sm - 12), chordT, mood.bar)); ci++; chordT += mood.bar; }
-      while (noteT < now + .8) {
-        if (Math.random() < mood.dens) { const sc = mood.scale; pluck(hz(sc[Math.random() * sc.length | 0] + 12), noteT, .05 + Math.random() * .03); }
-        noteT += mood.step * (Math.random() < .3 ? 2 : 1);
-      }
-    };
-    sched(); const timer = setInterval(sched, 250);
-    ambSrc.push({stop: () => clearInterval(timer)});
-    ambBus = g;
+    clearTimeout(pend);
+    if (want === curMood) return;
+    if (curMood === null || want === null) switchTo(want); else pend = setTimeout(() => switchTo(want), 3500);
   };
   const tick = (t, pan, vol, freq, dur) => {
     const s = ctx.createBufferSource(); s.buffer = noiseBuf;
