@@ -1,13 +1,14 @@
 #!/bin/sh
-# 依次生成 7 首背景音乐到 work/lyria/
+# 依次生成 7 首背景音乐到 work/lyria/（已存在的跳过）
+# 风格：像德彪西《月光》、萨蒂《裸体歌舞》那样简单、安静的钢琴独奏
 cd "$(dirname "$0")/.."
-S="Instrumental only, no vocals. Japanese healing background music for reading a novel, soft and unobtrusive, gentle dynamics, seamless and calm, about 2 to 3 minutes."
-gen() { [ -f "work/lyria/$1.mp3" ] && { echo "skip $1"; return; }; python -I tools/lyria.py "$1" "$2 $S" "${MODEL:-lyria-3-pro-preview}" 2>&1 | sed "s/AIza[0-9A-Za-z_-]*/<key>/g"; }
-gen warm    "Warm solo piano with light acoustic guitar, sunny lazy afternoon, slow tempo around 75 bpm, major key, cozy and peaceful."
-gen soft    "Soft felt piano, healing and tender, slow around 68 bpm, airy, like quiet morning light through curtains."
-gen nostal  "Nostalgic lo-fi chill with mellow classical guitar and soft Rhodes, slow around 70 bpm, gentle, warm memories."
-gen night   "Quiet late night lo-fi, mellow electric piano and soft brushed drums, slow around 66 bpm, relaxing, calm city night."
-gen kitchen "Homely acoustic guitar and glockenspiel, light and warm, everyday life at home, cooking and chatting, around 90 bpm."
-gen snow    "Delicate piano with soft strings and music box, winter night, falling snow, quiet and tender, slow around 60 bpm, slightly melancholic but comforting."
-gen party   "Gentle piano waltz in 3/4 time with soft strings, elegant and warm, an evening party in a parlour, moderate tempo."
+S="Solo acoustic piano only, no other instruments, no drums, no vocals. Very simple and sparse, few notes, slow and calm, soft touch with gentle sustain pedal, impressionist style like Debussy's Clair de lune and Satie's Gymnopedies. Relaxing, meditative, not cheerful, not busy, steady quiet volume throughout. Background music for reading."
+gen() { [ -f "work/lyria/$1.mp3" ] && { echo "skip $1"; return; }; python -I tools/lyria.py "$1" "$2 $S" "${MODEL:-lyria-3-pro-preview}" 2>&1 | grep -v '^\[\[' | sed "s/AIza[0-9A-Za-z_-]*/<key>/g"; }
+gen warm    "Mood: a quiet sunlit afternoon, peaceful and warm. Major key, around 60 bpm."
+gen soft    "Mood: still morning light, tender and gentle. Around 56 bpm, lots of space between notes."
+gen nostal  "Mood: a faint memory of childhood, wistful but soft. Around 58 bpm."
+gen night   "Mood: moonlight over a sleeping town, hushed and dreamy. Around 52 bpm."
+gen kitchen "Mood: a warm room by the fireside, homely and calm. Around 62 bpm."
+gen snow    "Mood: snow falling softly at night, delicate and serene, slightly melancholic. Around 50 bpm, high register."
+gen party   "Mood: a slow gentle waltz heard from another room, 3/4 time, graceful and quiet. Around 66 bpm."
 echo ALL DONE
