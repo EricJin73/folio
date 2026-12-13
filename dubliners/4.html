@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>都柏林人 · 伊芙琳 · Folio</title>
+<meta name="description" content="乔伊斯《都柏林人》十五篇的互动视觉小说改编。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="bgs"></div>
+  <div id="chars"></div>
+  <div id="tint"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="mem"></div>
+  <div id="hudx"><span id="clock"></span><span id="ledger"></span></div>
+  <div id="cue"></div>
+  <div id="spots"></div>
+
+  <header id="hud" hidden>
+    <div id="san" title="理智"><span>理智</span><b id="sanv">100</b><i><em id="sanbar"></em></i></div>
+    <nav>
+      <button id="bJournal" hidden>手记</button>
+      <button id="bLog">回顾</button>
+      <button id="bAuto">自动</button>
+      <button id="bMute">声音</button>
+      <button id="bMenu">标题</button>
+    </nav>
+  </header>
+
+  <section id="box" hidden>
+    <div id="name"></div>
+    <p id="text"></p>
+    <p id="en" lang="en"></p>
+    <span id="next"></span>
+  </section>
+
+  <div id="choices"></div>
+
+  <div id="card" hidden>
+    <small id="cnum"></small>
+    <h2 id="ctitle"></h2>
+    <p id="csub"></p>
+  </div>
+
+  <div id="toast"></div>
+
+  <section id="panel" hidden>
+    <div class="pin">
+      <header><h3 id="ptitle"></h3><button id="pclose">关闭</button></header>
+      <div id="pbody"></div>
+    </div>
+  </section>
+
+  <section id="title">
+    <div class="tin">
+      <p class="pre">詹姆斯·乔伊斯 · 1914</p>
+      <h1>都柏林人</h1>
+      <p class="en">Dubliners · 第四篇 伊芙琳 · Eveline</p>
+      <div class="menu">
+        <button id="tStart">开始</button>
+        <button id="tCont" hidden>继续</button>
+        
+        <button id="tEnds" hidden>结局 <span id="tEndN"></span></button>
+      </div>
+      <nav class="chap"><a href="./" data-c="1">一 姐妹们</a><a href="2.html" data-c="2">二 偶遇</a><a href="3.html" data-c="3">三 阿拉比</a><a href="4.html" data-c="4">四 伊芙琳</a><a href="5.html" data-c="5">五 赛车之后</a><a href="6.html" data-c="6">六 两个浪子</a><a href="7.html" data-c="7">七 寄宿舍</a><a href="8.html" data-c="8">八 一小片云</a><a href="9.html" data-c="9">九 对手</a><a href="10.html" data-c="10">十 泥土</a><a href="11.html" data-c="11">十一 悲痛的往事</a><a href="12.html" data-c="12">十二 常春藤日</a><a href="13.html" data-c="13">十三 母亲</a><a href="14.html" data-c="14">十四 圣恩</a><a href="15.html" data-c="15">十五 死者</a></nav>
+      <p class="hint">她坐在窗边，明天就要和水手私奔。<br>点击或按空格推进 · 建议开启声音</p>
+      <a class="back" href="../">← Folio 书架</a>
+    </div>
+  </section>
+
+  <section id="ending" hidden>
+    <div class="tin">
+      <p class="pre">读完了</p>
+      <h1 id="eTitle"></h1>
+      <p id="eDesc" class="en"></p>
+      <p id="eStat" class="stat"></p>
+      <div class="menu">
+        
+        <button id="eAgain">再读一遍</button>
+        <button id="eTitleBtn">回到标题</button>
+        <a id="eNext" class="next" href="2.html">下一篇 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="art.js"></script>
+<script src="story-4.js"></script>
+<script>document.querySelectorAll('.chap a').forEach(a=>a.classList.toggle('cur',a.dataset.c==String(window.BOOK.chapter||1)));{const n=document.getElementById('eNext'),c=window.BOOK.chapter||1;if(c>=15)n.remove();else n.href=(c+1)+'.html';}</script>
+<script src="engine.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
 resources/
 *.epub
 work/
+private/

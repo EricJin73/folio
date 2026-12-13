@@ -1,29 +1,93 @@
 # Folio
 
-把小说改编成可以玩的书：用 AI 把小说转换成互动视觉小说。
+把小说改编成可以玩的书：用 AI 把纯文学作品改编成网页上的互动视觉小说，在手机上也能像刷短剧一样一页页读下去。
 
-在线书架：https://ericjin73.github.io/folio/
+**在线书架：https://ericjin73.github.io/folio/**
 
 ## 书目
 
-| 作品 | 原著 | 目录 |
-|---|---|---|
-| 墙中之鼠 | H. P. 洛夫克拉夫特，1924 | [rats-in-the-walls/](rats-in-the-walls/) |
-| 喧哗与骚动（全四章） | 威廉·福克纳，1929 | [sound-and-the-fury/](sound-and-the-fury/) |
+| 作品 | 原著 | 篇幅 | 玩法 | 目录 |
+|---|---|---|---|---|
+| 墙中之鼠 | H. P. 洛夫克拉夫特，1924 | 约 30 分钟 | 理智值、线索手记、调查选择、两个结局 | [rats-in-the-walls/](rats-in-the-walls/) |
+| 喧哗与骚动（全四章） | 威廉·福克纳，1929 | 约 3 小时 | 时间线色调、读完可按时间重排、时钟、杰生的账本 | [sound-and-the-fury/](sound-and-the-fury/) |
+| 都柏林人（全十五篇） | 詹姆斯·乔伊斯，1914 | 约 3 小时 | 每篇一页，回忆线、时钟 | [dubliners/](dubliners/) |
 
-## 添加一本新小说
+所有作品都选用公版原著：中国大陆按作者去世满 50 年，美国按出版满 95 年。中文是根据英文原文重新改写的台本，不使用已出版的中文译本；部分台词下方附英文原句。
 
-1. 复制 `rats-in-the-walls/` 为新文件夹，保留 `engine.js`、`style.css`、`index.html`
-2. 按 `rats-in-the-walls/README.md` 里的指令格式重写 `story.js`，并在 `art.js` 中添加场景和角色
-3. 在根目录 `books.js` 里加一条书目
+## 怎么读
 
-## 长篇改编流水线
+- 点击画面或按空格推进，"自动"按钮可以自动播放
+- "回顾"看读过的台词；"手记"看线索或账本
+- 进度自动保存在浏览器里，回到标题页可以继续
 
-长篇先交给 agy（Gemini 4 Hydrogen）整理情节卡，Claude 只读整理结果来写台本：
+## 设计原则
 
-1. `tools/split_se.py`：把 Standard Ebooks 单页 HTML 按章节拆成文本，斜体保留为 `*...*`
+- **不删减**：按原著顺序完整改写，每章节奏一致，约每 50 个英文词对应一个节点
+- **原文可查**：附在台词下的英文原句都经过脚本逐字核对
+- **不需要构建**：纯 HTML / CSS / JavaScript，打开 `index.html` 就能运行；GitHub Pages 直接托管
+- **美术可替换**：所有背景和立绘都是程序绘制的 SVG 占位图，把同名图片放进 `assets/bg/<id>.jpg`、`assets/char/<id>.png` 即可替换
+- **声音**：程序生成的柔和背景音乐（WebAudio），按场景情绪切换，可静音
+
+## 目录结构
+
+```
+index.html          书架首页
+books.js            书目数据（标题、简介、封面）
+<书名>/
+  index.html        阅读页（多章节的书另有 2.html、3.html…）
+  engine.js         引擎：台本解释、存档、音频、HUD
+  style.css         样式
+  art.js            程序绘制的背景和立绘
+  story*.js         台本
+  README.md         这本书的台本格式说明
+tools/              改编流水线脚本和 prompt
+resources/          原著文本（不进仓库）
+work/               中间结果（不进仓库）
+```
+
+## 台本格式
+
+台本是一个节点数组，字符串是旁白，对象是指令。常用节点：
+
+| 节点 | 作用 |
+|---|---|
+| `'旁白'` | 一句旁白 |
+| `{s: '说话人', t: '台词', en: 'English'}` | 一句台词，`en` 可选 |
+| `{bg: 'id'}` / `{amb: 'day'}` | 换背景 / 换音乐情绪 |
+| `{show: 'id', at: 'l', v: '变体'}` / `{hide: 'all'}` | 角色上场、下场 |
+| `{mem: '时间线', cue: '触发物'}` | 切换时间线，闪现触发回忆的事物 |
+| `{clock: '十点'}` / `{money: 50, why: '…'}` | 右上角时钟 / 账本 |
+| `{choice: […]}` / `{label}` / `{go}` / `{if}` | 分支 |
+| `{san: -10}` / `{clue: 'id'}` / `{end: 'id'}` | 理智值、线索、结局 |
+
+每本书文件夹里的 `README.md` 有完整说明。
+
+## 改编流水线
+
+长篇的体力活交给 agy（Gemini 4 Hydrogen）并行完成，Claude 负责定结构、画美术、核对和改写关键段落：
+
+1. `tools/split_se.py`：把 Standard Ebooks 单页 HTML 按章节或短篇拆成文本，斜体保留为 `*...*`
 2. `tools/chunk.py`：按段落切成约 2500 词的块
-3. `tools/run_beats.sh` + `tools/prompts/*.md`：用 agy 并行把每块整理成 JSON 情节卡
-4. `tools/merge_beats.py`：合并情节卡，逐字校验引文，生成按时间线分组的 `timeline.md`
+3. （可选，结构复杂的书）`tools/run_beats.sh` → `tools/merge_beats.py` → `tools/order_view.py`：整理情节卡、核对引文、生成阅读顺序视图
+4. `tools/make_script_prompts.py` / `tools/make_dub_prompts.py`：为每块生成起草 prompt
+5. `tools/run_scripts.sh` / `tools/run_dub_scripts.sh`：agy 并行起草台本片段
+6. `tools/assemble_story.py` / `tools/assemble_dub.py`：拼装成 `story-N.js`，统一人名，自动删除与原文不符的英文引文
+7. 校验 ID、无头浏览器自动通关两种顺序、通读修改关键段落
 
 原文和中间结果放在 `resources/`、`work/`，不进仓库。
+
+## 计划
+
+| 顺序 | 作品 | 原著 | 状态 | 构想 |
+|---|---|---|---|---|
+| 1 | 都柏林人 | 詹姆斯·乔伊斯，1914 | 已上线 | 十五篇各成一页，从童年、青春、成年到公共生活，最后是《死者》；"回忆"线用于伊芙琳、达菲先生、格莉塔 |
+| 2 | 撒旦探戈 | 克拉斯诺霍尔卡伊·拉斯洛，1985 | 计划 | 十二章按"进六步、退六步"的探戈结构排列，可以做成正走一遍、倒走一遍；长句意识流适合时间线色调和自动播放 |
+| 3 | 万延元年的足球队 | 大江健三郎，1967 | 计划 | 1860 年万延暴动和 1960 年代山谷村庄两条时间线交叉，兄弟俩各一种色调；仓库、森林、超市暴动作为主要场景 |
+
+**版权注意**：《撒旦探戈》（作者在世）和《万延元年的足球队》（作者 2023 年去世）都还在版权期内，不能像公版书一样公开发布。做法是只在本地制作、自己阅读：原文由自己提供，放在 `resources/`；改编结果放在不进仓库的目录里，不推送到 GitHub Pages。
+
+## 添加一本新书
+
+1. 复制一本现有的书作为模板（单篇用 `rats-in-the-walls/`，多章节用 `sound-and-the-fury/`）
+2. 按流水线生成 `story*.js`，在 `art.js` 里补上需要的背景和角色
+3. 在根目录 `books.js` 里加一条书目
