@@ -20,7 +20,7 @@ window.BOOKS = [
     year: 1929,
     from: '全四章 · 班吉 / 昆丁 / 杰生 / 迪尔西',
     blurb: '康普生家的四天，四个讲述者。班吉分不清过去和现在；昆丁在哈佛的最后一天扭掉了表的指针；杰生一边记账一边骗钱；复活节早晨，迪尔西说她“见过起初，也见过末了”。每条时间线一种颜色，读完可以按时间重排。',
-    tags: ['意识流', '经典', '四章 · 约 90 分钟', '可按时间重排'],
+    tags: ['意识流', '经典', '四章 · 约 3 小时', '可按时间重排'],
     sky: ['#9aa4a6', '#d9a441'],
     cover: '<path d="M0 210H200V300H0Z" fill="#5d7449"/>' + Array.from({length: 9}, (_, i) => `<rect x="${i * 24}" y="170" width="5" height="80" fill="#3a3024"/>`).join('') + '<path d="M0 190H200M0 225H200" stroke="#3a3024" stroke-width="3"/><circle cx="40" cy="186" r="6" fill="#f0e4d0"/><circle cx="96" cy="196" r="5" fill="#d9a7b8"/><circle cx="150" cy="184" r="6" fill="#f0e4d0"/><rect x="150" y="90" width="2" height="60" fill="#e8e2d0"/><path d="M152 92l20 7-20 7z" fill="#c2352b"/>'
   }

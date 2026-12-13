@@ -173,12 +173,13 @@ ${Array.from({length: 20}, (_, i) => `<path d="M${i * 80} 0V700" stroke="#4e463e
 
   // ---------- 角色 ----------
   const person = (o) => {
+    const sh = Math.min(500, o.hy + o.ry + 34), dy = sh - 500; // 肩线贴近下巴，避免细长脖子
     const k = o.kid ? `transform="translate(${200 - 200 * o.kid} ${800 - 800 * o.kid}) scale(${o.kid})"` : '';
     return `<svg viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg-${o.id}" x1="0" x2="1"><stop offset="0" stop-color="${o.lit}"/><stop offset=".45" stop-color="${o.coat}"/><stop offset="1" stop-color="${o.dark}"/></linearGradient></defs><g ${k}>
 ${o.back || ''}
-<path d="M${200 - o.w} 800C${200 - o.w} 600 ${200 - o.w * .6} 500 200 492C${200 + o.w * .6} 500 ${200 + o.w} 600 ${200 + o.w} 800Z" fill="url(#cg-${o.id})"/>
-${o.collar || `<path d="M200 492l-40 10 40 100 40-100z" fill="${o.shirt}"/>`}
-<rect x="180" y="430" width="40" height="70" fill="${o.skinD}"/>
+<path d="M${200 - o.w} 800V${610 + dy}Q${200 - o.w} ${512 + dy} ${200 - o.w * .5} ${sh}L${200 + o.w * .5} ${sh}Q${200 + o.w} ${512 + dy} ${200 + o.w} ${610 + dy}V800Z" fill="url(#cg-${o.id})"/><path d="M${200 - o.w + 14} 640Q${200 - o.w + 8} 720 ${200 - o.w + 18} 800M${200 + o.w - 14} 640Q${200 + o.w - 8} 720 ${200 + o.w - 18} 800" stroke="${o.dark}" stroke-width="6" fill="none" opacity=".6"/>
+<g transform="translate(0 ${dy})">${o.collar || `<path d="M200 492l-40 10 40 100 40-100z" fill="${o.shirt}"/>`}</g>
+<path d="M174 ${o.hy + o.ry - 16}h52l6 ${sh + 6 - o.hy - o.ry + 16}h-64z" fill="${o.skinD}"/>
 <ellipse cx="200" cy="${o.hy}" rx="${o.rx}" ry="${o.ry}" fill="${o.skin}"/>
 <path d="M200 ${o.hy - o.ry}A${o.rx} ${o.ry} 0 0 1 200 ${o.hy + o.ry}Q${200 + o.rx * .4} ${o.hy} 200 ${o.hy - o.ry}Z" fill="${o.skinD}" opacity=".7"/>
 <ellipse cx="${200 - o.rx * .36}" cy="${o.hy - 2}" rx="6" ry="4.5" fill="#1a1410"/><ellipse cx="${200 + o.rx * .36}" cy="${o.hy - 2}" rx="6" ry="4.5" fill="#1a1410"/>

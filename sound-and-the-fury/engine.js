@@ -49,6 +49,12 @@ Object.keys(ART.bg).forEach((id) => probe('bg', id, 'jpg'));
 Object.keys(ART.ch).forEach((id) => probe('char', id, 'png'));
 
 // ---------- 音频（WebAudio 程序化） ----------
+const MOODS = {
+  warm: {root: 196, bar: 5.2, step: .65, dens: .45, chords: [[0, 4, 7, 11], [-3, 4, 7, 12], [5, 9, 12, 16], [2, 7, 11, 14]], scale: [0, 2, 4, 7, 9, 12, 14]},
+  soft: {root: 174.6, bar: 6, step: .8, dens: .35, chords: [[0, 4, 7, 14], [-3, 0, 4, 9], [5, 9, 12, 16], [-5, 2, 7, 11]], scale: [0, 2, 4, 7, 9, 12]},
+  night: {root: 164.8, bar: 6.5, step: .9, dens: .28, chords: [[0, 3, 7, 10], [-4, 0, 3, 7], [5, 8, 12, 15], [-2, 2, 5, 10]], scale: [0, 3, 5, 7, 10, 12]}
+};
+const MOOD_OF = {day: 'warm', party: 'warm', kitchen: 'warm', stream: 'soft', wind: 'soft', night: 'night', rain: 'night'};
 const audio = (() => {
   let ctx, master, noiseBuf, ambBus = null, ambSrc = [], ratsT = null, ratsLvl = 0, heartT = null;
   let muted = !!store.get(MKEY);
@@ -62,34 +68,50 @@ const audio = (() => {
     amb(st.amb); rats(st.rats); heart(st.san < 40 && mode !== 'title');
   };
   const noise = () => { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
+  let curMood = null;
   const amb = (type) => {
     if (!ctx) return;
+    const want = type && type !== 'none' ? (MOOD_OF[type] || 'soft') : null;
+    if (ambBus && want === curMood) return; // 同一种情绪就接着放，不重启
+    curMood = want;
     const t = ctx.currentTime;
     if (ambBus) { const old = ambBus, srcs = ambSrc; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0, t + 1.5); setTimeout(() => { srcs.forEach((s) => { try { s.stop(); } catch (e) {} }); old.disconnect(); }, 1700); }
     ambBus = null; ambSrc = [];
     if (!type || type === 'none') return;
     const g = ctx.createGain(); g.gain.value = 0; g.connect(master);
-    g.gain.linearRampToValueAtTime(type === 'wind' ? .32 : .24, t + 2.5);
+    g.gain.linearRampToValueAtTime(.5, t + 3);
     const nz = (ft, fr, q, v) => { const n = noise(), f = ctx.createBiquadFilter(), gg = ctx.createGain(); f.type = ft; f.frequency.value = fr; f.Q.value = q; gg.gain.value = v; n.connect(f); f.connect(gg); gg.connect(g); n.start(); ambSrc.push(n); return gg; };
     const lfo = (target, rate, depth) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = rate; og.gain.value = depth; o.connect(og); og.connect(target); o.start(); ambSrc.push(o); };
-    if (type === 'day') { const a = nz('lowpass', 700, 1, .25); lfo(a.gain, .07, .12); }
-    else if (type === 'stream') { const a = nz('bandpass', 1300, .7, .55); lfo(a.gain, 2.3, .18); nz('lowpass', 300, 1, .2); }
-    else if (type === 'rain') { nz('highpass', 2200, .5, .35); nz('bandpass', 900, .6, .25); nz('lowpass', 140, 1, .3); }
-    else if (type === 'kitchen') { nz('lowpass', 260, 1, .35); const a = nz('bandpass', 3000, 4, .0); lfo(a.gain, 7.3, .22); }
-    else if (type === 'night') { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = 4400; og.gain.value = 0; o.connect(og); og.connect(g); o.start(); ambSrc.push(o); lfo(og.gain, 17, .025); nz('lowpass', 400, 1, .12); }
-    else if (type === 'party') { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700; f.connect(g); [261.6, 329.6, 392, 523.3].forEach((fr) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'triangle'; o.frequency.value = fr; og.gain.value = .07; o.connect(og); og.connect(f); o.start(); ambSrc.push(o); lfo(og.gain, .2 + Math.random() * .3, .05); }); nz('bandpass', 500, 1.2, .12); }
-    else if (type === 'wind') {
-      const n = noise(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420; f.Q.value = 3;
-      const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .09; lg.gain.value = 260;
-      lfo.connect(lg); lg.connect(f.frequency); n.connect(f); f.connect(g); n.start(); lfo.start(); ambSrc.push(n, lfo);
-    } else {
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 240; f.connect(g);
-      [[49, 'sine', .5], [49.7, 'sine', .5], [73.4, 'triangle', .18], [98.6, 'sine', .08]].forEach(([fr, ty, v]) => {
-        const o = ctx.createOscillator(), og = ctx.createGain(); o.type = ty; o.frequency.value = fr; og.gain.value = v; o.connect(og); og.connect(f); o.start(); ambSrc.push(o);
-      });
-      const n = noise(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); nf.type = 'lowpass'; nf.frequency.value = 160; ng.gain.value = .35;
-      n.connect(nf); nf.connect(ng); ng.connect(g); n.start(); ambSrc.push(n);
-    }
+    // 柔和的程序化 BGM：慢和弦铺底 + 稀疏的钢琴式单音 + 一点回声
+    const mood = MOODS[MOOD_OF[type] || 'soft'];
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; lp.connect(g);
+    const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+    dl.delayTime.value = .42; fb.gain.value = .32; wet.gain.value = .35;
+    dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(lp);
+    const hz = (semi) => mood.root * Math.pow(2, semi / 12);
+    const pad = (fr, t, dur) => {
+      const vg = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+      vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(.045, t + 1.8); vg.gain.setValueAtTime(.045, t + dur); vg.gain.linearRampToValueAtTime(0, t + dur + 2);
+      [['sine', 0], ['triangle', 6]].forEach(([ty, de]) => { const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr; o.detune.value = de; o.connect(f); o.start(t); o.stop(t + dur + 2.1); });
+      f.connect(vg); vg.connect(lp);
+    };
+    const pluck = (fr, t, v) => {
+      const vg = ctx.createGain();
+      vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(v, t + .012); vg.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
+      [[1, 1], [2, .25], [3, .06]].forEach(([m, a]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = fr * m; og.gain.value = a; o.connect(og); og.connect(vg); o.start(t); o.stop(t + 2.7); });
+      vg.connect(lp); vg.connect(dl);
+    };
+    let ci = 0, chordT = t + .2, noteT = t + 1.5;
+    const sched = () => {
+      const now = ctx.currentTime;
+      while (chordT < now + .8) { mood.chords[ci % mood.chords.length].forEach((sm) => pad(hz(sm - 12), chordT, mood.bar)); ci++; chordT += mood.bar; }
+      while (noteT < now + .8) {
+        if (Math.random() < mood.dens) { const sc = mood.scale; pluck(hz(sc[Math.random() * sc.length | 0] + 12), noteT, .05 + Math.random() * .03); }
+        noteT += mood.step * (Math.random() < .3 ? 2 : 1);
+      }
+    };
+    sched(); const timer = setInterval(sched, 250);
+    ambSrc.push({stop: () => clearInterval(timer)});
     ambBus = g;
   };
   const tick = (t, pan, vol, freq, dur) => {
