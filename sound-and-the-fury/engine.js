@@ -50,8 +50,8 @@ Object.keys(ART.ch).forEach((id) => probe('char', id, 'png'));
 
 // ---------- 音频（WebAudio 程序化） ----------
 const PLAYLIST = {
-  warm: ['warm-traumerei'], kitchen: ['kitchen-fireside'], soft: ['soft-gymnopedie1'],
-  night: ['night-gnossienne1'], snow: ['snow-clairdelune'], party: ['party-waltz64-3']
+  warm: ['warm'], kitchen: ['kitchen'], soft: ['soft', 'nostal'],
+  night: ['night'], snow: ['snow'], party: ['party']
 };
 const MOOD_OF = {day: 'warm', kitchen: 'kitchen', stream: 'soft', wind: 'soft', night: 'night', rain: 'night', party: 'party', snow: 'snow'};
 const audio = (() => {
@@ -67,7 +67,7 @@ const audio = (() => {
     amb(st.amb); rats(st.rats); heart(st.san < 40 && mode !== 'title');
   };
   const noise = () => { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
-  // 背景音乐：钢琴录音（music/），按情绪选曲。
+  // 背景音乐：日系轻音乐（music/），按情绪选曲。
   // 情绪切换先等 3.5 秒（避免回忆闪回时频繁换曲）；回到之前的情绪时从原来的位置接着放。
   let curMood = null, pend = null;
   const players = {}, MUSIC_VOL = .55;
