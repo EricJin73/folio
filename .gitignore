@@ -2,3 +2,4 @@ resources/
 *.epub
 work/
 private/
+.env
