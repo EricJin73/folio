@@ -121,6 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat{color:#d6b675}
 .menu{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 #ending .menu{align-items:center}
+.back{display:inline-block;margin-top:6px;color:var(--dim);font-size:14px;text-decoration:none;padding:8px 0}.back:hover{color:var(--bone)}
 .hint{color:#77705f;font-size:14px;margin-top:22px}
 #title::after{content:"";position:absolute;right:max(16px,8vw);bottom:24px;width:40px;height:8px;background:radial-gradient(circle,var(--rust) 2.5px,transparent 3px) 0 0/16px 8px;animation:blink 6s infinite}
 @keyframes blink{0%,46%,50%,100%{opacity:1}48%{opacity:0}}

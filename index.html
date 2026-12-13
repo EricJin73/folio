@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio</title>
+<meta name="description" content="Folio：把小说改编成可以玩的互动视觉小说。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1311;--shelf:#2a1d14;--bone:#ebe3d0;--dim:#9d9583;--ox:#a3322a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--bone);font:16px/1.7 "Noto Serif SC","Songti SC",serif;overflow-x:clip}
+a{color:inherit}
+header{padding:clamp(40px,8vw,96px) max(16px,6vw) 28px;max-width:1240px;margin:0 auto}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(56px,11vw,120px);line-height:.95;margin:0;letter-spacing:.01em}
+h1 i{font-style:italic;font-weight:500;color:var(--ox)}
+.lede{max-width:34em;margin:18px 0 0;color:var(--dim);font-size:17px}
+main{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 64px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px;padding-bottom:22px;border-bottom:14px solid var(--shelf);box-shadow:0 18px 24px -14px #000}
+.book{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:22px;text-decoration:none;padding:16px;border-radius:4px;transition:background .2s}
+.book:hover,.book:focus-visible{background:#ffffff08;outline:none}
+.cover{position:relative;aspect-ratio:2/3;border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:inset 6px 0 0 #00000055,0 10px 24px #000a;transition:transform .25s}
+.book:hover .cover{transform:translateY(-6px) rotate(-1deg)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover b{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 clamp(22px,3vw,30px)/1.1 "ZCOOL XiaoWei",serif;text-shadow:0 2px 10px #000}
+.meta h2{font-family:"ZCOOL XiaoWei",serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.1;margin:4px 0 2px}
+.meta .en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--dim);font-size:19px;margin:0}
+.meta .by{margin:10px 0 0;font-size:14px;color:var(--dim)}
+.meta p.bl{margin:12px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:2px 10px;border:1px solid #ebe3d033;border-radius:20px;color:var(--dim)}
+.play{display:inline-block;margin-top:16px;padding:10px 26px;background:var(--ox);color:#fff;font-size:16px;border-radius:2px}
+.soon{margin:22px 0 0;color:var(--dim);font-size:15px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(16px,6vw) 40px;color:#6d675b;font-size:13px}
+@media(max-width:560px){.book{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:8px 0}.meta p.bl{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Folio<i>.</i></h1>
+  <p class="lede">把小说改编成可以玩的书：画面、声音、选择和结局。点开一本，就像刷一集短剧那样读完它。</p>
+</header>
+<main>
+  <section class="shelf" id="shelf"></section>
+  <p class="soon">更多小说陆续加入。</p>
+</main>
+<footer>改编作品均基于公有领域原著，文字为重新改写的台本。</footer>
+<script src="books.js"></script>
+<script>
+{
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('shelf').innerHTML = window.BOOKS.map((b, i) => `
+    <a class="book" href="${esc(b.path)}">
+      <div class="cover">
+        <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${esc(b.sky[0])}"/><stop offset="1" stop-color="${esc(b.sky[1])}"/></linearGradient></defs><rect width="200" height="300" fill="url(#s${i})"/>${b.cover || ''}</svg>
+        <b>${esc(b.title)}</b>
+      </div>
+      <div class="meta">
+        <h2>${esc(b.title)}</h2>
+        <p class="en">${esc(b.en)}</p>
+        <p class="by">${esc(b.author)} · ${esc(b.year)} · 选自《${esc(b.from)}》</p>
+        <p class="bl">${esc(b.blurb)}</p>
+        <ul class="tags">${b.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <span class="play">开始阅读</span>
+      </div>
+    </a>`).join('');
+}
+</script>
+</body>
+</html>
