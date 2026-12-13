@@ -1,4 +1,4 @@
-// 《都柏林人》第十四篇《圣恩》（Grace）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十四篇《圣恩》（Grace）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub14', chapter: 14, unit: '篇', sanity: false, noReorder: true, titleBg: 'pub', statText: '都柏林人 · 第十四篇 / 共十五篇'};
 window.CHARS = {"kernan": "克南先生", "mrskernan": "克南太太", "power": "鲍尔先生", "cunningham": "坎宁安先生", "mccoy": "麦科伊先生", "purdon": "珀登神父"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

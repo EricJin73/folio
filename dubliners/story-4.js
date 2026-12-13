@@ -1,4 +1,4 @@
-// 《都柏林人》第四篇《伊芙琳》（Eveline）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第四篇《伊芙琳》（Eveline）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub4', chapter: 4, unit: '篇', sanity: false, noReorder: true, titleBg: 'window', statText: '都柏林人 · 第四篇 / 共十五篇'};
 window.CHARS = {"eveline": "伊芙琳", "frank": "弗兰克", "efather": "父亲"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

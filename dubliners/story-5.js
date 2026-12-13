@@ -1,4 +1,4 @@
-// 《都柏林人》第五篇《赛车之后》（After the Race）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第五篇《赛车之后》（After the Race）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub5', chapter: 5, unit: '篇', sanity: false, noReorder: true, titleBg: 'road', statText: '都柏林人 · 第五篇 / 共十五篇'};
 window.CHARS = {"jimmy": "吉米", "segouin": "塞古安", "villona": "维洛纳", "routh": "劳思", "farley": "法利"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

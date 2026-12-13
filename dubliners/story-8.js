@@ -1,4 +1,4 @@
-// 《都柏林人》第八篇《一小片云》（A Little Cloud）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第八篇《一小片云》（A Little Cloud）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub8', chapter: 8, unit: '篇', sanity: false, noReorder: true, titleBg: 'office', statText: '都柏林人 · 第八篇 / 共十五篇'};
 window.CHARS = {"chandler": "小钱德勒", "gallaher": "加拉赫", "annie": "安妮"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

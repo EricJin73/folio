@@ -1,4 +1,4 @@
-// 《都柏林人》第二篇《偶遇》（An Encounter）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第二篇《偶遇》（An Encounter）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub2', chapter: 2, unit: '篇', sanity: false, noReorder: true, titleBg: 'northst', statText: '都柏林人 · 第二篇 / 共十五篇'};
 window.CHARS = {"mahony": "马奥尼", "oldman": "古怪的老人", "dillon": "利奥·狄龙"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

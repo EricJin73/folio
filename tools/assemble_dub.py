@@ -38,7 +38,7 @@ for c in cfg:
                 parts = [p.strip(' ".,') for p in q.split('"') if len(p.strip(' ".,')) > 6]
                 if not parts or not all(p in src for p in parts): line = line[:m.start()] + line[m.end():]; stats['drop'] += 1
             out.append(line)
-    head = f"""// 《都柏林人》第{cn(n)}篇《{c['zh']}》（{c['en']}）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+    head = f"""// 《都柏林人》第{cn(n)}篇《{c['zh']}》（{c['en']}）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {{id: 'dub{n}', chapter: {n}, unit: '篇', sanity: false, noReorder: true, titleBg: '{c['bgs'][0]}', statText: '都柏林人 · 第{cn(n)}篇 / 共十五篇'}};
 window.CHARS = {json.dumps(chars, ensure_ascii=False)};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

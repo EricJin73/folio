@@ -1,4 +1,4 @@
-// 《都柏林人》第七篇《寄宿舍》（The Boarding House）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第七篇《寄宿舍》（The Boarding House）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub7', chapter: 7, unit: '篇', sanity: false, noReorder: true, titleBg: 'parlour', statText: '都柏林人 · 第七篇 / 共十五篇'};
 window.CHARS = {"mooney": "穆尼太太", "polly": "波莉", "doran": "多兰先生", "jackmooney": "杰克·穆尼"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

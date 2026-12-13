@@ -1,4 +1,4 @@
-// 《都柏林人》第十一篇《悲痛的往事》（A Painful Case）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十一篇《悲痛的往事》（A Painful Case）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub11', chapter: 11, unit: '篇', sanity: false, noReorder: true, titleBg: 'room', statText: '都柏林人 · 第十一篇 / 共十五篇'};
 window.CHARS = {"duffy": "达菲先生", "sinico": "西尼科太太"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

@@ -1,4 +1,4 @@
-// 《都柏林人》第十五篇《死者》（The Dead）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十五篇《死者》（The Dead）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub15', chapter: 15, unit: '篇', sanity: false, noReorder: true, titleBg: 'stair', statText: '都柏林人 · 第十五篇 / 共十五篇'};
 window.CHARS = {"gabriel": "加布里埃尔", "gretta": "格莉塔", "kate": "凯特姨妈", "julia": "朱莉娅姨妈", "maryjane": "玛丽·简", "lily": "莉莉", "ivors": "艾弗斯小姐", "browne": "布朗先生", "freddy": "弗雷迪·马林斯", "darcy": "达西先生"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

@@ -1,4 +1,4 @@
-// 《都柏林人》第三篇《阿拉比》（Araby）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第三篇《阿拉比》（Araby）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub3', chapter: 3, unit: '篇', sanity: false, noReorder: true, titleBg: 'northst', statText: '都柏林人 · 第三篇 / 共十五篇'};
 window.CHARS = {"mangansister": "曼根的姐姐", "uncle": "叔叔", "aunt": "婶婶"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

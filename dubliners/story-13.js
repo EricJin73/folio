@@ -1,4 +1,4 @@
-// 《都柏林人》第十三篇《母亲》（A Mother）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十三篇《母亲》（A Mother）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub13', chapter: 13, unit: '篇', sanity: false, noReorder: true, titleBg: 'concert', statText: '都柏林人 · 第十三篇 / 共十五篇'};
 window.CHARS = {"kearney": "卡尼太太", "kathleen": "凯瑟琳", "holohan": "霍洛汉", "fitzpatrick": "菲茨帕特里克先生"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

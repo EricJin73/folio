@@ -1,4 +1,4 @@
-// 《都柏林人》第六篇《两个浪子》（Two Gallants）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第六篇《两个浪子》（Two Gallants）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub6', chapter: 6, unit: '篇', sanity: false, noReorder: true, titleBg: 'nightstreet', statText: '都柏林人 · 第六篇 / 共十五篇'};
 window.CHARS = {"lenehan": "莱内汉", "corley": "科利", "slavey": "女仆"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

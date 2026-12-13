@@ -1,4 +1,4 @@
-// 《喧哗与骚动》第三章：杰生（1928 年 4 月 6 日）。原作 William Faulkner, 1929（公有领域）。中文为重新改写的台本。
+// 《喧哗与骚动》第三章：杰生（1928 年 4 月 6 日）。原作 William Faulkner, 1929。中文为重新改写的台本。
 window.BOOK = {id: 'sf3', chapter: 3, sanity: false, ledger: true, titleBg: 'store'};
 
 window.CHARS = {

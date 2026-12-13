@@ -1,4 +1,4 @@
-// 《喧哗与骚动》第二章：昆丁（1910 年 6 月 2 日）。原作 William Faulkner, 1929（公有领域）。中文为重新改写的台本。
+// 《喧哗与骚动》第二章：昆丁（1910 年 6 月 2 日）。原作 William Faulkner, 1929。中文为重新改写的台本。
 window.BOOK = {id: 'sf2', chapter: 2, sanity: false, titleBg: 'dorm'};
 
 window.CHARS = {

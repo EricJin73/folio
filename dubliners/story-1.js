@@ -1,4 +1,4 @@
-// 《都柏林人》第一篇《姐妹们》（The Sisters）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第一篇《姐妹们》（The Sisters）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub1', chapter: 1, unit: '篇', sanity: false, noReorder: true, titleBg: 'shopfront', statText: '都柏林人 · 第一篇 / 共十五篇'};
 window.CHARS = {"cotter": "老科特", "aunt": "婶婶", "uncle": "叔叔", "eliza": "伊莉莎", "nannie": "南妮", "flynn": "弗林神父"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

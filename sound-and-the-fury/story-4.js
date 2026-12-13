@@ -1,4 +1,4 @@
-// 《喧哗与骚动》第四章：迪尔西（1928 年 4 月 8 日，复活节）。原作 William Faulkner, 1929（公有领域）。中文为重新改写的台本。
+// 《喧哗与骚动》第四章：迪尔西（1928 年 4 月 8 日，复活节）。原作 William Faulkner, 1929。中文为重新改写的台本。
 window.BOOK = {id: 'sf4', chapter: 4, sanity: false, titleBg: 'church'};
 
 window.CHARS = {

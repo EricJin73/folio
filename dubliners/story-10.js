@@ -1,4 +1,4 @@
-// 《都柏林人》第十篇《泥土》（Clay）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十篇《泥土》（Clay）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub10', chapter: 10, unit: '篇', sanity: false, noReorder: true, titleBg: 'laundry', statText: '都柏林人 · 第十篇 / 共十五篇'};
 window.CHARS = {"maria": "玛丽亚", "joe": "乔", "mrsdonnelly": "唐纳利太太"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

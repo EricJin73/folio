@@ -1,4 +1,4 @@
-// 《都柏林人》第十二篇《委员会办公室里的常春藤日》（Ivy Day in the Committee Room）。原作 James Joyce, 1914（公有领域）。中文为重新改写的台本。
+// 《都柏林人》第十二篇《委员会办公室里的常春藤日》（Ivy Day in the Committee Room）。原作 James Joyce, 1914。中文为重新改写的台本。
 window.BOOK = {id: 'dub12', chapter: 12, unit: '篇', sanity: false, noReorder: true, titleBg: 'committee', statText: '都柏林人 · 第十二篇 / 共十五篇'};
 window.CHARS = {"oconnor": "奥康纳先生", "jack": "老杰克", "hynes": "海因斯", "henchy": "亨奇先生", "crofton": "克罗夫顿"};
 window.STRANDS = [['past', '回忆', '#c8a070'], ['now', '', '#00000000']];

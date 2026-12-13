@@ -67,7 +67,7 @@ const audio = (() => {
     amb(st.amb); rats(st.rats); heart(st.san < 40 && mode !== 'title');
   };
   const noise = () => { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
-  // 背景音乐：公版钢琴录音（music/），按情绪选曲。
+  // 背景音乐：钢琴录音（music/），按情绪选曲。
   // 情绪切换先等 3.5 秒（避免回忆闪回时频繁换曲）；回到之前的情绪时从原来的位置接着放。
   let curMood = null, pend = null;
   const players = {}, MUSIC_VOL = .55;
