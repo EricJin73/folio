@@ -20,14 +20,16 @@ let mode = 'title'; // title | line | choice | explore | card | end
 let typing = null, full = '', curHtml = '', auto = false, autoT = null;
 
 // ---------- 自定义美术：assets/bg/<id>.jpg、assets/char/<id>.png 存在即替换 ----------
-const custom = {};
-const probe = (kind, id, ext) => {
+// 用到时才探测（每个 id 只探测一次），不在打开页面时一次发出几十个请求
+const custom = {}, probed = {};
+const probe = (kind, id) => {
+  const k = kind + ':' + id;
+  if (!id || probed[k]) return;
+  probed[k] = true;
   const img = new Image();
-  img.onload = () => { custom[kind + ':' + id] = img.src; if (kind === 'bg' && st.bg === id) setBg(id, true); if (kind === 'char') drawChars(); };
-  img.src = `assets/${kind}/${id}.${ext}`;
+  img.onload = () => { custom[k] = img.src; if (kind === 'bg' && st.bg === id) setBg(id, true); if (kind === 'char') drawChars(); };
+  img.src = `assets/${kind}/${id}.${kind === 'bg' ? 'jpg' : 'png'}`;
 };
-Object.keys(ART.bg).forEach((id) => probe('bg', id, 'jpg'));
-Object.keys(ART.ch).forEach((id) => probe('char', id, 'png'));
 
 // ---------- 音频（WebAudio 程序化） ----------
 const audio = (() => {
@@ -126,6 +128,7 @@ function setBg(id, force) {
   const d = document.createElement('div');
   d.className = 'layer'; d.dataset.id = id || '';
   if (id) {
+    probe('bg', id);
     const c = custom['bg:' + id];
     d.innerHTML = c ? `<img alt="" src="${esc(c)}">` : (ART.bg[id] || '');
   }
@@ -139,6 +142,7 @@ function drawChars(speaker) {
   [...wrap.children].forEach((el) => { if (!want[el.dataset.id]) { el.classList.remove('on'); setTimeout(() => el.remove(), 400); el.dataset.id = '_gone'; } });
   for (const id in want) {
     const c = want[id], art = c.v ? id + '-' + c.v : id;
+    probe('char', art); probe('char', id);
     let el = wrap.querySelector(`.ch[data-id="${id}"]`);
     if (!el) { el = document.createElement('div'); el.dataset.id = id; wrap.appendChild(el); }
     if (el.dataset.art !== art || el.dataset.cu !== String(!!custom['char:' + art])) {
